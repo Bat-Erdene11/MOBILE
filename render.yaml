@@ -1,15 +1,8 @@
 services:
   - type: web
-    name: mobile-scoreboard
-    runtime: static
-    buildCommand: >-
-      git clone --depth 1 --branch 3.50.2
-      https://github.com/flutter/flutter.git /tmp/flutter &&
-      /tmp/flutter/bin/flutter config --enable-web &&
-      /tmp/flutter/bin/flutter pub get &&
-      /tmp/flutter/bin/flutter build web --release
-    staticPublishPath: build/web
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+    name: mobile-scoreboard-dynamic
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
