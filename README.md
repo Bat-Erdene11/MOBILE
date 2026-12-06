@@ -11,6 +11,8 @@ GitHub Actions `main` эсвэл `master` branch-д код push хийхэд Flu
 
 Эхний нийтлэл амжилттай болсны дараа Pages холбоосыг утасны browser-оор нээж, холбоосын QR кодоор аппыг шууд үзүүлж болно.
 
+Render дээр байрлуулах бол шинэ Blueprint нээхдээ `render.yaml` файлыг сонгоно. Энэ тохиргоо Flutter web-ийг build хийгээд static site болгон нийтэлнэ.
+
 ## Локал ажиллуулах
 
 ```sh
