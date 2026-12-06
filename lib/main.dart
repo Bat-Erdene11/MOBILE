@@ -75,8 +75,8 @@ class HomeScreen extends StatelessWidget {
           body: SafeArea(
             top: false,
             child: isBasketball
-                ? const BasketballScreen()
-                : const VolleyballScreen(),
+                ? BasketballScreen()
+                : VolleyballScreen(),
           ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: app.tab,
