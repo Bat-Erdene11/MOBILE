@@ -22,6 +22,7 @@ class AppState extends ChangeNotifier {
   final Stopwatch _stopwatch = Stopwatch();
   Timer? _timer;
   int _lastMs = 0;
+  int? _lastClockDisplaySignature;
 
   /// Цаг тоологчийг эхлүүлнэ (main()-д нэг удаа)
   void start() {
@@ -31,9 +32,8 @@ class AppState extends ChangeNotifier {
 
   void _tick() {
     final int now = _stopwatch.elapsedMilliseconds;
-    int dt = now - _lastMs;
+    final int dt = now - _lastMs;
     _lastMs = now;
-    if (dt > 1000) dt = 1000;
 
     bool changed = false;
     if (basketball.running) {
@@ -45,7 +45,30 @@ class AppState extends ChangeNotifier {
       volleyball.tick(dt);
       changed = true;
     }
-    if (changed) notifyListeners();
+    if (changed) {
+      final int signature = _clockDisplaySignature();
+      if (signature != _lastClockDisplaySignature) {
+        _lastClockDisplaySignature = signature;
+        notifyListeners();
+      }
+    }
+  }
+
+  int _clockDisplaySignature() {
+    if (tab == 0) {
+      final int clock = basketball.clockMs < 60000
+          ? basketball.clockMs ~/ 100
+          : (basketball.clockMs + 999) ~/ 1000;
+      final int shot = basketball.shotClockOn
+          ? ((basketball.shotMs < 0 ? 0 : basketball.shotMs) + 999) ~/ 1000
+          : 0;
+      return Object.hash(clock, shot, basketball.running);
+    }
+    return Object.hash(
+      volleyball.setMs ~/ 1000,
+      volleyball.totalMs ~/ 1000,
+      volleyball.running,
+    );
   }
 
   void _alert(String message) {
