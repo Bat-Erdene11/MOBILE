@@ -2,13 +2,12 @@
 
 Сагсан болон гар бөмбөгийн тоглолтын оноог хөтлөх Flutter апп.
 
-## Нийтэлсэн web апп
+## Web хувилбар
 
-- Апп: https://mobile-scoreboard.onrender.com/
-- QR зураг: `mobile-app-qr.png`
-- Репозитор: https://github.com/Bat-Erdene11/MOBILE
+- GitHub repo: https://github.com/Bat-Erdene11/mobile
+- GitHub Pages хаяг: https://bat-erdene11.github.io/mobile/
 
-Render нь root хавтас дахь `render.yaml` Blueprint-ээр Flutter web хувилбарыг build хийж, `main` branch шинэчлэгдэхэд дахин нийтэлнэ.
+`main` branch-д push хийхэд GitHub Actions Flutter web хувилбарыг build хийгээд Pages-д нийтэлнэ. Шинэ repo дээр эхний удаа **Settings → Pages → Build and deployment → Source → GitHub Actions** гэж тохируулна.
 
 ## Локал ажиллуулах
 
@@ -20,5 +19,5 @@ flutter run
 Web build хийх:
 
 ```sh
-flutter build web --release
+flutter build web --release --base-href /mobile/
 ```
